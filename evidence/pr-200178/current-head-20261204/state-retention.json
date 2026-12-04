@@ -1,0 +1,124 @@
+{
+  "date": "2026-12-04",
+  "candidate_head": "3f1ba75ff5a1ef4977bee7b07963bf1f5caf15ca",
+  "candidate_base": "eea500cd196e37257b899969829fabcf02492a83",
+  "published_stable": "2026.12.2",
+  "candidate_package_version": "2026.12.1",
+  "test_kind": "isolated package replacement, credential survival, stopped-state rollback",
+  "configuration": "synthetic mixed-ingress config; runtime Serve deliberately disabled",
+  "separate_device_identities": true,
+  "successful_run": {
+    "stable": {
+      "http_status": 200,
+      "stored_config_semantically_equal": true,
+      "credential_results": [
+        {
+          "label": "password-bootstrap",
+          "role": "operator",
+          "ok": true,
+          "serverVersion": "2026.12.2",
+          "issuedDeviceToken": true
+        },
+        {
+          "label": "stored-device-token",
+          "role": "operator",
+          "ok": true,
+          "serverVersion": "2026.12.2",
+          "issuedDeviceToken": true,
+          "sameToken": true
+        },
+        {
+          "label": "password-bootstrap",
+          "role": "node",
+          "ok": true,
+          "serverVersion": "2026.12.2",
+          "issuedDeviceToken": true
+        },
+        {
+          "label": "stored-device-token",
+          "role": "node",
+          "ok": true,
+          "serverVersion": "2026.12.2",
+          "issuedDeviceToken": true,
+          "sameToken": true
+        }
+      ]
+    },
+    "candidate": {
+      "http_status": 200,
+      "stored_config_semantically_equal": true,
+      "credential_results": [
+        {
+          "label": "stored-device-token",
+          "role": "operator",
+          "ok": true,
+          "serverVersion": "2026.12.1",
+          "issuedDeviceToken": true,
+          "sameToken": true
+        },
+        {
+          "label": "stored-device-token",
+          "role": "node",
+          "ok": true,
+          "serverVersion": "2026.12.1",
+          "issuedDeviceToken": true,
+          "sameToken": true
+        }
+      ]
+    },
+    "rollback": {
+      "http_status": 200,
+      "stored_config_semantically_equal": true,
+      "credential_results": [
+        {
+          "label": "stored-device-token",
+          "role": "operator",
+          "ok": true,
+          "serverVersion": "2026.12.2",
+          "issuedDeviceToken": true,
+          "sameToken": true
+        },
+        {
+          "label": "stored-device-token",
+          "role": "node",
+          "ok": true,
+          "serverVersion": "2026.12.2",
+          "issuedDeviceToken": true,
+          "sameToken": true
+        }
+      ]
+    }
+  },
+  "stopped_state_snapshot": {
+    "sqlite_databases_checked": 5,
+    "all_quick_checks_ok": true
+  },
+  "earlier_shared_identity_run": {
+    "result": "FAIL",
+    "candidate_operator": {
+      "label": "stored-device-token",
+      "role": "operator",
+      "ok": false,
+      "code": "NOT_PAIRED",
+      "detail": "PAIRING_REQUIRED",
+      "reason": "metadata-upgrade"
+    },
+    "candidate_node": {
+      "label": "stored-device-token",
+      "role": "node",
+      "ok": true,
+      "serverVersion": "2026.12.1",
+      "issuedDeviceToken": true,
+      "sameToken": true
+    },
+    "interpretation": "Different client types reused one synthetic identity. Distinct identities passed. Shared-identity compatibility is not established."
+  },
+  "limitations": [
+    "Candidate is labelled 2026.12.1, not a numerically later release than stable 2026.12.2.",
+    "Release and selected main revisions diverge; this is not a normal forward release upgrade.",
+    "Live Cloudflare and managed Serve ingress were not enabled in the state-retention run; historical live ingress evidence belongs to the November head.",
+    "Complete matching-build GUI recovery and full upstream CI are not established."
+  ],
+  "production_config_unchanged": true,
+  "production_gateway_http": 200
+}

@@ -26,3 +26,7 @@ Separate annotated copies of the **same real, redacted images**: [before annotat
 - No raw logs, credentials, backup databases, JWTs, IP addresses, hostnames or private keys published.
 
 Detailed timeline and caveats: [E2E_REPORT.md](E2E_REPORT.md).
+
+## 2026-12-04 current-head follow-up
+
+[Current-head verification and stable-to-candidate compatibility receipts](current-head-20261204/README.md). Historical November evidence is preserved; the new report records the distinct-identity PASS, shared-identity failure, and remaining proof limits.

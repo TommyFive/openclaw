@@ -1,0 +1,362 @@
+{
+  "scope": "Pure metadata predicate from exact installed package bundles; no Gateway, WebSocket, pairing or real native application E2E",
+  "versions": {
+    "stable": {
+      "version": "2026.12.2",
+      "metadataPredicateSha256": "5f7e2a27395916c01a2bc97ceedf3b4edaeba21520e9dc25e568e37ad56cddb2",
+      "authorizeExistingDeviceSha256": "0625580da3faff0cb1c530a3a4e17b7c1ce253f211d1c443e6d991607eec5c85",
+      "rows": [
+        {
+          "name": "original-shared-cli-after-node",
+          "input": {
+            "clientId": "cli",
+            "clientMode": "cli",
+            "claimedPlatform": "darwin",
+            "pairedPlatform": "macos",
+            "pairedDeviceFamily": "Mac"
+          },
+          "expected": [
+            true,
+            true
+          ],
+          "actual": [
+            true,
+            true
+          ],
+          "pass": true
+        },
+        {
+          "name": "canonical-runtime-cli",
+          "input": {
+            "clientId": "cli",
+            "clientMode": "cli",
+            "claimedPlatform": "macos",
+            "claimedDeviceFamily": "Mac",
+            "pairedPlatform": "macos",
+            "pairedDeviceFamily": "Mac"
+          },
+          "expected": [
+            false,
+            false
+          ],
+          "actual": [
+            false,
+            false
+          ],
+          "pass": true
+        },
+        {
+          "name": "legacy-node-runtime-alias-with-family",
+          "input": {
+            "clientId": "node-host",
+            "clientMode": "node",
+            "claimedPlatform": "darwin",
+            "claimedDeviceFamily": "Mac",
+            "pairedPlatform": "macos",
+            "pairedDeviceFamily": "Mac"
+          },
+          "expected": [
+            false,
+            false
+          ],
+          "actual": [
+            false,
+            false
+          ],
+          "pass": true
+        },
+        {
+          "name": "native-legacy-darwin-pin",
+          "input": {
+            "clientId": "openclaw-macos",
+            "clientMode": "ui",
+            "claimedPlatform": "macos 27.2",
+            "claimedDeviceFamily": "Mac",
+            "pairedPlatform": "darwin",
+            "pairedDeviceFamily": "Mac"
+          },
+          "expected": [
+            false,
+            false
+          ],
+          "actual": [
+            false,
+            false
+          ],
+          "pass": true
+        },
+        {
+          "name": "native-same-platform-node",
+          "input": {
+            "clientId": "openclaw-macos",
+            "clientMode": "node",
+            "claimedPlatform": "macos 27.2",
+            "claimedDeviceFamily": "Mac",
+            "pairedPlatform": "macos 27.2",
+            "pairedDeviceFamily": "Mac"
+          },
+          "expected": [
+            false,
+            false
+          ],
+          "actual": [
+            false,
+            false
+          ],
+          "pass": true
+        },
+        {
+          "name": "native-platform-version-refresh",
+          "input": {
+            "clientId": "openclaw-macos",
+            "clientMode": "ui",
+            "claimedPlatform": "macos 27.2",
+            "claimedDeviceFamily": "Mac",
+            "pairedPlatform": "macos 27.1",
+            "pairedDeviceFamily": "Mac"
+          },
+          "expected": [
+            false,
+            false
+          ],
+          "actual": [
+            false,
+            false
+          ],
+          "pass": true
+        },
+        {
+          "name": "native-conflicting-family",
+          "input": {
+            "clientId": "openclaw-macos",
+            "clientMode": "node",
+            "claimedPlatform": "macos 27.2",
+            "claimedDeviceFamily": "Mac",
+            "pairedPlatform": "macos 27.2",
+            "pairedDeviceFamily": "Windows"
+          },
+          "expected": [
+            false,
+            true
+          ],
+          "actual": [
+            false,
+            true
+          ],
+          "pass": true
+        },
+        {
+          "name": "native-conflicting-platform",
+          "input": {
+            "clientId": "openclaw-macos",
+            "clientMode": "ui",
+            "claimedPlatform": "macos 27.2",
+            "claimedDeviceFamily": "Mac",
+            "pairedPlatform": "windows",
+            "pairedDeviceFamily": "Mac"
+          },
+          "expected": [
+            true,
+            false
+          ],
+          "actual": [
+            true,
+            false
+          ],
+          "pass": true
+        }
+      ]
+    },
+    "candidate": {
+      "version": "2026.12.1",
+      "metadataPredicateSha256": "5f7e2a27395916c01a2bc97ceedf3b4edaeba21520e9dc25e568e37ad56cddb2",
+      "authorizeExistingDeviceSha256": "0625580da3faff0cb1c530a3a4e17b7c1ce253f211d1c443e6d991607eec5c85",
+      "rows": [
+        {
+          "name": "original-shared-cli-after-node",
+          "input": {
+            "clientId": "cli",
+            "clientMode": "cli",
+            "claimedPlatform": "darwin",
+            "pairedPlatform": "macos",
+            "pairedDeviceFamily": "Mac"
+          },
+          "expected": [
+            true,
+            true
+          ],
+          "actual": [
+            true,
+            true
+          ],
+          "pass": true
+        },
+        {
+          "name": "canonical-runtime-cli",
+          "input": {
+            "clientId": "cli",
+            "clientMode": "cli",
+            "claimedPlatform": "macos",
+            "claimedDeviceFamily": "Mac",
+            "pairedPlatform": "macos",
+            "pairedDeviceFamily": "Mac"
+          },
+          "expected": [
+            false,
+            false
+          ],
+          "actual": [
+            false,
+            false
+          ],
+          "pass": true
+        },
+        {
+          "name": "legacy-node-runtime-alias-with-family",
+          "input": {
+            "clientId": "node-host",
+            "clientMode": "node",
+            "claimedPlatform": "darwin",
+            "claimedDeviceFamily": "Mac",
+            "pairedPlatform": "macos",
+            "pairedDeviceFamily": "Mac"
+          },
+          "expected": [
+            false,
+            false
+          ],
+          "actual": [
+            false,
+            false
+          ],
+          "pass": true
+        },
+        {
+          "name": "native-legacy-darwin-pin",
+          "input": {
+            "clientId": "openclaw-macos",
+            "clientMode": "ui",
+            "claimedPlatform": "macos 27.2",
+            "claimedDeviceFamily": "Mac",
+            "pairedPlatform": "darwin",
+            "pairedDeviceFamily": "Mac"
+          },
+          "expected": [
+            false,
+            false
+          ],
+          "actual": [
+            false,
+            false
+          ],
+          "pass": true
+        },
+        {
+          "name": "native-same-platform-node",
+          "input": {
+            "clientId": "openclaw-macos",
+            "clientMode": "node",
+            "claimedPlatform": "macos 27.2",
+            "claimedDeviceFamily": "Mac",
+            "pairedPlatform": "macos 27.2",
+            "pairedDeviceFamily": "Mac"
+          },
+          "expected": [
+            false,
+            false
+          ],
+          "actual": [
+            false,
+            false
+          ],
+          "pass": true
+        },
+        {
+          "name": "native-platform-version-refresh",
+          "input": {
+            "clientId": "openclaw-macos",
+            "clientMode": "ui",
+            "claimedPlatform": "macos 27.2",
+            "claimedDeviceFamily": "Mac",
+            "pairedPlatform": "macos 27.1",
+            "pairedDeviceFamily": "Mac"
+          },
+          "expected": [
+            false,
+            false
+          ],
+          "actual": [
+            false,
+            false
+          ],
+          "pass": true
+        },
+        {
+          "name": "native-conflicting-family",
+          "input": {
+            "clientId": "openclaw-macos",
+            "clientMode": "node",
+            "claimedPlatform": "macos 27.2",
+            "claimedDeviceFamily": "Mac",
+            "pairedPlatform": "macos 27.2",
+            "pairedDeviceFamily": "Windows"
+          },
+          "expected": [
+            false,
+            true
+          ],
+          "actual": [
+            false,
+            true
+          ],
+          "pass": true
+        },
+        {
+          "name": "native-conflicting-platform",
+          "input": {
+            "clientId": "openclaw-macos",
+            "clientMode": "ui",
+            "claimedPlatform": "macos 27.2",
+            "claimedDeviceFamily": "Mac",
+            "pairedPlatform": "windows",
+            "pairedDeviceFamily": "Mac"
+          },
+          "expected": [
+            true,
+            false
+          ],
+          "actual": [
+            true,
+            false
+          ],
+          "pass": true
+        }
+      ]
+    }
+  },
+  "sourceComparisons": {
+    "src/gateway/server/ws-connection/connect-device-metadata.ts": {
+      "eea500cd196e37257b899969829fabcf02492a83": "8886559e13f27f8da43867f653bf379ac7f24f6ddedfc48eb1a0919fc5af5d59",
+      "5ca2261904cfc03b17d3ba8e294c0b7798fbb9ec": "8886559e13f27f8da43867f653bf379ac7f24f6ddedfc48eb1a0919fc5af5d59",
+      "3f1ba75ff5a1ef4977bee7b07963bf1f5caf15ca": "8886559e13f27f8da43867f653bf379ac7f24f6ddedfc48eb1a0919fc5af5d59"
+    },
+    "src/gateway/server/ws-connection/connect-existing-device.ts": {
+      "eea500cd196e37257b899969829fabcf02492a83": "e415d2dd447f76f9f812843643b115fc666df7f80104cd92a00250598656d198",
+      "5ca2261904cfc03b17d3ba8e294c0b7798fbb9ec": "e415d2dd447f76f9f812843643b115fc666df7f80104cd92a00250598656d198",
+      "3f1ba75ff5a1ef4977bee7b07963bf1f5caf15ca": "e415d2dd447f76f9f812843643b115fc666df7f80104cd92a00250598656d198"
+    },
+    "src/gateway/server/ws-connection/handshake-auth-helpers.ts": {
+      "eea500cd196e37257b899969829fabcf02492a83": "7345ed3d811ea0e19718186cdfba478b41436d604fa004653d0e1567576ea327",
+      "5ca2261904cfc03b17d3ba8e294c0b7798fbb9ec": "7345ed3d811ea0e19718186cdfba478b41436d604fa004653d0e1567576ea327",
+      "3f1ba75ff5a1ef4977bee7b07963bf1f5caf15ca": "7345ed3d811ea0e19718186cdfba478b41436d604fa004653d0e1567576ea327"
+    },
+    "src/shared/gateway-client-platform.ts": {
+      "eea500cd196e37257b899969829fabcf02492a83": "eb34a2bb60f8f9aaf8b07c25ea971519ad7a23653db324855609729a2a79876f",
+      "5ca2261904cfc03b17d3ba8e294c0b7798fbb9ec": "eb34a2bb60f8f9aaf8b07c25ea971519ad7a23653db324855609729a2a79876f",
+      "3f1ba75ff5a1ef4977bee7b07963bf1f5caf15ca": "eb34a2bb60f8f9aaf8b07c25ea971519ad7a23653db324855609729a2a79876f"
+    }
+  },
+  "samePredicate": true,
+  "sameAuthorization": true,
+  "pass": true
+}

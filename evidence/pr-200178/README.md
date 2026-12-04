@@ -30,3 +30,5 @@ Detailed timeline and caveats: [E2E_REPORT.md](E2E_REPORT.md).
 ## 2026-12-04 current-head follow-up
 
 [Current-head verification and stable-to-candidate compatibility receipts](current-head-20261204/README.md). Historical November evidence is preserved; the new report records the distinct-identity PASS, shared-identity failure, and remaining proof limits.
+
+[Current-head native macOS SSH recovery — December 4](current-head-20261204/native-recovery/README.md): actual operator and Node password-authenticated WebSockets and successful onboarding connection check; negative probe timeout disclosed. Screenshot publication is pending.
